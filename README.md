@@ -43,14 +43,14 @@ Run it from Termux (or any computer) and use Codex from your phone's browser, wi
 
 Pick your system. The installer sets up PHP, Git, Node.js and the Codex CLI if they are missing, downloads Codex Web and adds the `codex-web` command.
 
-> Replace `YOUR_GITHUB_USERNAME` with the GitHub account that hosts this repository.
+> Replace `VertezeAgent` with the GitHub account that hosts this repository.
 
 ### Termux (Android)
 
 Install Termux from [F-Droid](https://f-droid.org/packages/com.termux/) (the Play Store build is outdated), then:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/codex-web/main/install.sh | bash
+curl -fsSL https://github.com/vertezeagent-cmd/codex-web/main/install.sh | bash
 ```
 
 Start it and open the address it prints in your phone's browser:
@@ -66,7 +66,7 @@ codex-web
 pkg update
 pkg install -y git php nodejs
 npm install -g @openai/codex
-git clone https://github.com/YOUR_GITHUB_USERNAME/codex-web.git ~/codex-web
+git clone https://github.com/vertezeagent-cmd/codex-web.git ~/codex-web
 ln -sf ~/codex-web/bin/codex-web "$PREFIX/bin/codex-web"
 codex login
 codex-web
@@ -77,7 +77,7 @@ codex-web
 ### Linux and macOS
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/codex-web/main/install.sh | bash
+curl -fsSL https://github.com/vertezeagent-cmd/codex-web/main/install.sh | bash
 codex-web
 ```
 
@@ -86,13 +86,13 @@ The script uses `apt`, `dnf`, `pacman`, `apk`, `zypper` or Homebrew for missing 
 ### Windows (PowerShell)
 
 ```powershell
-irm https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/codex-web/main/install.ps1 | iex
+irm https://github.com/vertezeagent-cmd/codex-web/main/install.ps1 | iex
 ```
 
 ### Windows (CMD)
 
 ```bat
-powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/codex-web/main/install.ps1 | iex"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://github.com/vertezeagent-cmd/codex-web/main/install.ps1 | iex"
 ```
 
 Then, in a **new** terminal window (CMD or PowerShell):
@@ -110,7 +110,7 @@ winget install --id PHP.PHP.8.4 -e
 winget install --id OpenJS.NodeJS.LTS -e
 rem Close this window and open a new one, then:
 npm install -g @openai/codex
-git clone https://github.com/YOUR_GITHUB_USERNAME/codex-web.git "%USERPROFILE%\codex-web"
+git clone https://github.com/vertezeagent-cmd/codex-web.git "%USERPROFILE%\codex-web"
 cd /d "%USERPROFILE%\codex-web"
 php bin\codex-web.php
 ```
@@ -128,7 +128,7 @@ winget install --id PHP.PHP.8.4 -e
 winget install --id OpenJS.NodeJS.LTS -e
 # Close this window and open a new one, then:
 npm.cmd install -g '@openai/codex'
-git clone https://github.com/YOUR_GITHUB_USERNAME/codex-web.git "$env:USERPROFILE\codex-web"
+git clone https://github.com/vertezeagent-cmd/codex-web.git "$env:USERPROFILE\codex-web"
 Set-Location "$env:USERPROFILE\codex-web"
 php bin\codex-web.php
 
@@ -144,7 +144,7 @@ $bin = "$env:USERPROFILE\codex-web\bin"
 ### From a downloaded copy (zip or git clone)
 
 ```sh
-git clone https://github.com/YOUR_GITHUB_USERNAME/codex-web.git
+git clone https://github.com/vertezeagent-cmd/codex-web.git
 cd codex-web
 bash install.sh          # Termux, Linux, macOS
 # or just run it without installing anything:
