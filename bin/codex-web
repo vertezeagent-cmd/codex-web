@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# Codex Web launcher for Termux, Linux and macOS.
+# Finds PHP, then hands over to codex-web.php. On Termux it also keeps the
+# phone awake while the server runs so Android does not suspend it.
+set -u
+
+# Resolve symlinks so the command also works when linked into a bin folder.
+source_path="${BASH_SOURCE[0]}"
+while [ -L "$source_path" ]; do
+  link_dir="$(cd -P "$(dirname "$source_path")" && pwd)"
+  source_path="$(readlink "$source_path")"
+  case "$source_path" in /*) ;; *) source_path="$link_dir/$source_path" ;; esac
+done
+here="$(cd -P "$(dirname "$source_path")" && pwd)"
+
+is_termux() { [ -n "${TERMUX_VERSION:-}" ] || [ -d /data/data/com.termux/files/usr ]; }
+
+php_bin="${CODEX_WEB_PHP:-$(command -v php 2>/dev/null || true)}"
+if [ -z "$php_bin" ]; then
+  echo "PHP was not found." >&2
+  if is_termux; then
+    echo "Install it with:  pkg install php" >&2
+  elif [ "$(uname -s)" = "Darwin" ]; then
+    echo "Install it with:  brew install php" >&2
+  else
+    echo "Install PHP 8.1 or newer with your package manager (for example: sudo apt install php-cli)." >&2
+  fi
+  exit 127
+fi
+
+if ! "$php_bin" -r 'exit(PHP_VERSION_ID >= 80100 ? 0 : 1);' >/dev/null 2>&1; then
+  echo "Codex Web needs PHP 8.1 or newer. Found: $("$php_bin" -r 'echo PHP_VERSION;' 2>/dev/null)" >&2
+  exit 1
+fi
+
+# Only the "start" command (the default) needs the wake lock.
+starting=1
+for arg in "$@"; do
+  case "$arg" in
+    doctor|token|update|help|version|-h|--help|-v|--version) starting=0 ;;
+  esac
+done
+
+if [ "$starting" = 1 ] && is_termux && command -v termux-wake-lock >/dev/null 2>&1; then
+  trap 'termux-wake-unlock >/dev/null 2>&1' EXIT
+  termux-wake-lock >/dev/null 2>&1
+  "$php_bin" "$here/codex-web.php" "$@"
+  exit $?
+fi
+
+exec "$php_bin" "$here/codex-web.php" "$@"
