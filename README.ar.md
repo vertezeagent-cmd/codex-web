@@ -43,14 +43,14 @@
 
 اختر نظامك. سكربت التثبيت يثبّت PHP وGit وNode.js وأداة Codex إن كانت ناقصة، ثم ينزّل Codex Web ويضيف الأمر `codex-web`.
 
-> استبدل `YOUR_GITHUB_USERNAME` باسم حساب GitHub الذي يستضيف هذا المستودع.
+> استبدل `VerrtezeAgent` باسم حساب GitHub الذي يستضيف هذا المستودع.
 
 ### Termux (أندرويد)
 
 ثبّت Termux من [F-Droid](https://f-droid.org/packages/com.termux/) (نسخة متجر Play قديمة)، ثم:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/codex-web/main/install.sh | bash
+curl -fsSL https://github.com/vertezeagent-cmd/codex-web/main/install.sh | bash
 ```
 
 شغّله وافتح العنوان الذي يظهر في متصفح هاتفك:
@@ -66,7 +66,7 @@ codex-web
 pkg update
 pkg install -y git php nodejs
 npm install -g @openai/codex
-git clone https://github.com/YOUR_GITHUB_USERNAME/codex-web.git ~/codex-web
+git clone https://github.com/vertezeagent-cmd/codex-web.git ~/codex-web
 ln -sf ~/codex-web/bin/codex-web "$PREFIX/bin/codex-web"
 codex login
 codex-web
@@ -77,7 +77,7 @@ codex-web
 ### لينكس وماك
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/codex-web/main/install.sh | bash
+curl -fsSL https://github.com/vertezeagent-cmd/codex-web/main/install.sh | bash
 codex-web
 ```
 
@@ -86,13 +86,13 @@ codex-web
 ### ويندوز (PowerShell)
 
 ```powershell
-irm https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/codex-web/main/install.ps1 | iex
+irm https://github.com/vertezeagent-cmd/codex-web/main/install.ps1 | iex
 ```
 
 ### ويندوز (CMD)
 
 ```bat
-powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/codex-web/main/install.ps1 | iex"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://github.com/vertezeagent-cmd/codex-web/main/install.ps1 | iex"
 ```
 
 ثم افتح نافذة طرفية **جديدة** (CMD أو PowerShell) واكتب:
@@ -110,7 +110,7 @@ winget install --id PHP.PHP.8.4 -e
 winget install --id OpenJS.NodeJS.LTS -e
 rem أغلق هذه النافذة وافتح نافذة جديدة، ثم:
 npm install -g @openai/codex
-git clone https://github.com/YOUR_GITHUB_USERNAME/codex-web.git "%USERPROFILE%\codex-web"
+git clonehttps://github.com/vertezeagent-cmd/codex-web.git "%USERPROFILE%\codex-web"
 cd /d "%USERPROFILE%\codex-web"
 php bin\codex-web.php
 ```
@@ -128,7 +128,7 @@ winget install --id PHP.PHP.8.4 -e
 winget install --id OpenJS.NodeJS.LTS -e
 # أغلق هذه النافذة وافتح نافذة جديدة، ثم:
 npm.cmd install -g '@openai/codex'
-git clone https://github.com/YOUR_GITHUB_USERNAME/codex-web.git "$env:USERPROFILE\codex-web"
+git clone https://github.com/vertezeagent-cmd/codex-web.git "$env:USERPROFILE\codex-web"
 Set-Location "$env:USERPROFILE\codex-web"
 php bin\codex-web.php
 
@@ -144,10 +144,9 @@ $bin = "$env:USERPROFILE\codex-web\bin"
 ### من نسخة منزّلة (zip أو git clone)
 
 ```sh
-git clone https://github.com/YOUR_GITHUB_USERNAME/codex-web.git
+git clone https://github.com/vertezeagent-cmd/codex-web.git
 cd codex-web
-bash install.sh          # Termux أو لينكس أو ماك
-# أو شغّله مباشرة دون تثبيت:
+bash install.sh         
 php bin/codex-web.php
 ```
 
